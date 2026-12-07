@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>クリスマスパーティ2026</title>
+<meta name="claude:search" content="ホームパーティ用の献立・買い物リスト・レシピ集。料理を選んで量の倍率を変えると、売り場別の買い物リストが自動で合算され、チェックしながら買い物できる。前日からの段取り表と各料理の材料・作り方つき。深い緑と赤のクリスマスカラーで、料理はお皿のイラストで描かれている。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and practical: a party you're hosting, used on a phone at the store
+   IDEA a handwritten party menu card on a green tablecloth, with a shopping list you tick
+   PICTURE the party table seen from above: one illustrated plate per chosen dish
+   COLOUR fir green ground, white paper, holly red accent, a touch of gold
+   TYPE Zen Maru Gothic 900 for titles, 500 for text
+   LAYOUT band with title + table picture, then menu cards, list, timeline, recipes; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1713);--ink:light-dark(#17231d,#eef3ef);--mut:light-dark(#566159,#a9b7ae);--green:#0f4a35;--deep:#0a3324;--red:light-dark(#c3162f,#ff6b7d);--gold:#e6b450;--line:light-dark(#dfe6e1,#24362d);--card:light-dark(#f4f7f5,#13221b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-weight:900;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+h3{font-size:20px}
+.hero{background:var(--green);color:#fff}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:17px;color:#d7e8de}
+.hero .meta b{color:var(--gold);font-size:22px}
+.table{margin-top:20px;border-radius:18px;background:var(--deep);overflow:hidden}
+.table svg{display:block;width:100%;height:auto}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;padding:8px 14px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:700;background:var(--card)}
+.nav a:hover,.nav a:focus-visible{background:var(--green);color:#fff;outline:none}
+.lead{color:var(--mut);margin:0 0 18px}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dish{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:2px solid transparent}
+.dish.on{border-color:var(--green)}
+:root[data-theme=dark] .dish.on{border-color:#3f9d74}
+.dish svg{grid-row:span 2;width:72px;height:72px}
+.dish label{display:flex;gap:8px;align-items:flex-start;font-weight:700;cursor:pointer;line-height:1.35}
+.dish input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--green)}
+.dish .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mut)}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;min-height:40px}
+button{cursor:pointer;font-weight:700}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tag{font-size:13px;padding:1px 8px;border-radius:99px;background:light-dark(#fde8eb,#3a1a20);color:var(--red);white-space:nowrap}
+.tag.ok{background:light-dark(#e3f1e9,#173326);color:light-dark(#0f4a35,#8fd3b1)}
+.shop{background:var(--card)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.bar .n{margin-right:auto;font-weight:700}
+.secs{columns:2 340px;column-gap:28px}
+.sec{break-inside:avoid;margin-bottom:22px}
+.sec h3{font-size:17px;padding-bottom:6px;border-bottom:2px solid var(--red);margin-bottom:4px}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+.it input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green)}
+.it .q{font-weight:700;text-align:right;white-space:nowrap}
+.it small{display:block;color:var(--mut);font-size:13px}
+.it.done .nm,.it.done .q{text-decoration:line-through;opacity:.45}
+.note{font-size:14px;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(6.5em,auto) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl .d{font-weight:900;font-size:20px;color:var(--red);line-height:1.2}
+.tl .d small{display:block;font-size:14px;color:var(--mut);font-weight:700}
+.tl ul{margin:0;padding-left:1.2em}
+.rec{border-top:1px solid var(--line);padding:22px 0}
+.rec header{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}
+.rec header svg{width:96px;height:96px}
+.rec .src{font-size:14px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+ol{margin:0;padding-left:1.4em}
+ol li{margin-bottom:6px}
+.tip{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--card);font-size:15px}
+.warn{color:var(--red);font-size:14px;font-weight:700}
+.off{display:none}
+footer{background:var(--green);color:#d7e8de;font-size:14px}
+footer a{color:#fff}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr);gap:14px}.tl li{grid-template-columns:minmax(0,1fr)}.rec header{grid-template-columns:72px minmax(0,1fr)}.rec header svg{width:72px;height:72px}}
+@media(prefers-reduced-motion:no-preference){.it,.dish{transition:opacity .2s,border-color .2s}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <h1>クリスマスパーティ 2026</h1>
+    <div class="meta"><span>12月13日（日）</span><span><b>9</b> 人</span><span>料理 <b id="cntD">0</b> 品</span><span>買うもの <b id="cntI">0</b> 点</span></div>
+    <div class="table" id="tbl" aria-label="選んだ料理を並べた食卓のイラスト"></div>
+  </div>
+</header>
+<nav class="nav"><div class="wrap"><a href="#menu">献立</a><a href="#shop">買い物リスト</a><a href="#plan">段取り</a><a href="#recipes">レシピ</a></div></nav>
+
+<section class="band" id="menu"><div class="wrap">
+  <h2>献立をえらぶ</h2>
+  <p class="lead">チェックを外すと買い物リストとレシピから消えます。倍率を変えると分量が変わります（9人分の目安で初期値を入れてあります）。</p>
+  <div class="dishes" id="dishes"></div>
+  <p class="note" style="margin-top:14px"><span class="tag">作り方は推定</span> は材料名や料理名しか手元になかったもの。一般的な作り方で書いているので、元の投稿があれば合わせてください。</p>
+</div></section>
+
+<section class="band shop" id="shop"><div class="wrap">
+  <h2>買い物リスト</h2>
+  <div class="bar"><span class="n" id="left"></span><button class="main" id="copy" type="button">リストをコピー</button><button id="reset" type="button">チェックを外す</button></div>
+  <div class="secs" id="list"></div>
+  <p class="note">同じ材料はまとめて合計しています。調味料・酒は家にあれば買わなくてOK。「少々」「適量」は合計に入れていません。</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>段取り</h2>
+  <p class="lead">オーブンは豚肉で3時間ふさがるので、前日に焼いておくと当日が楽です。</p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="recipes"><div class="wrap">
+  <h2>レシピ</h2>
+  <div id="recs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p style="margin:0 0 6px">元レシピ：あやシェフ（豚肩ロースのオーブン蒸し焼き）、わいyおつまみ（リエット）、マユミリオン、モチコ、かもめ、しょうこ、마이 피기 팬트리、kei、ヨシ（各Instagram）、クラシル（1斤パングラタン）、<a href="https://www.facebook.com/share/r/1WSv3QULrw/?mibextid=wwXIfr">米のポップオーバー（Facebook）</a>。</p>
+  <p style="margin:0">料理の絵はイラストです。</p>
+</div></footer>
+
+<script>
+{
+const SEC=['野菜・果物','肉','魚介・缶詰','チーズ・乳製品・卵','パン・粉','乾物・ナッツ・お菓子','ハーブ・スパイス','調味料・酒（家にあれば不要）'];
+// [名前, 量(null=適量), 単位, 売り場番号, 備考]
+const D=[
+{id:'platter',name:'クリスマス前菜盛り合わせ（キャロットラペ・チーズ3種・かにディップ・生ハム）',src:'マユミリオン（材料はいただいたリストどおり）',est:true,m:1,ahead:'当日朝',col:['#e0533d','#f08a24','#fff6e0','#7aa95c','#f2c7c0','#c8102e'],
+ing:[['ミニトマト',10,'個',0],['にんじん',2/3,'本',0,'80g'],['レモン',1,'個',0,'皮1/4個分＋果汁大さじ1と1/2'],['ディル',4,'本',6],['オリーブ（グリーンかブラック）',8,'個',2],['ミックスドライフルーツ',80,'g',5],['くるみ',60,'g',5],['クリームチーズ',100,'g',3],['モッツァレラチーズ',1,'個',3,'100g'],['マスカルポーネ',1,'個',3,'100g'],['生ハム',8,'枚',1],['かに缶（紅ずわい蟹水煮）',1,'缶',2,'固形量55g'],['バゲット',2,'本',4,'1〜2本'],['ピンクペッパー',10,'粒',6,'あれば'],['すりごま',1,'大さじ',7],['乾燥バジル',1/2,'小さじ',6],['酢',1/2,'大さじ',7],['オリーブオイル',4,'小さじ',7,'大さじ1と小さじ1'],['塩',1/2,'小さじ',7],['黒こしょう（粗挽き）',2/3,'小さじ',7,'＋3ふり'],['はちみつ',3/2,'小さじ',7],['みそ',1/2,'小さじ',7]],
+steps:['キャロットラペ：にんじんを細切りにして塩少々でもみ、水気を絞る。酢・レモン果汁・オリーブオイル・はちみつ少々・刻んだディル・すりおろしたレモンの皮で和える。','ドライフルーツのクリームチーズ：室温に戻したクリームチーズに、刻んだドライフルーツとくるみ、はちみつを混ぜ、黒こしょうをふる。','かにのマスカルポーネ：汁気を切ったかにをマスカルポーネ・みそ・すりごまと混ぜる。','トマトとモッツァレラ：ミニトマトを半分に、モッツァレラを一口大に切り、乾燥バジル・オリーブオイル・塩で和える。','大皿にリースのように並べ、生ハムをくるりと巻いて添え、オリーブを散らしてピンクペッパーを飾る。バゲットは1cm厚に切って軽く焼いて添える。'],
+tip:'材料はいただいたリストどおり。どれをどう組み合わせるかは材料からの推定なので、元の投稿の盛り付けがあればそちらに合わせてください。'},
+{id:'pork',name:'豚肩ロースのオーブン蒸し焼き',src:'あやシェフ（献立本のレシピ）',m:2,ahead:'前日OK（冷蔵5日）',col:['#9a5b3c','#c9864f','#f08a24','#e8d8b0','#5a7d3a'],
+ing:[['豚肩ロース（かたまり）',500,'g',1,'豚バラかたまりでもOK'],['にんにく',1,'片',0],['玉ねぎ',1/2,'個',0],['にんじん',1/2,'本',0],['ローズマリー（生）',1,'枝',6,'1〜2枚。タイムでもOK'],['ローリエ',1,'枚',6],['塩',5,'g',7,'肉の重さの1〜1.2%'],['白ワイン',100,'ml',7],['オリーブオイル',5/2,'大さじ',7,'大さじ2〜3＋焼く分'],['粒マスタード',1,'小さじ',7],['バター',null,'',3,'少々'],['こしょう',null,'',7,'適量']],
+steps:['下味：肉の筋を切って塩を全体にすり込む。にんにくを薄切りにして切れ目に刺し、ローズマリーとローリエをのせて冷蔵庫でひと晩（最低30分）おく。','オーブンを140°Cに予熱する。焼き色をつける場合は、フライパンにオリーブオイルを薄くひき、強めの中火で全面に焼き色をつける（焼かなくてもOK）。','玉ねぎは6等分のくし形、にんじんは大きめの乱切り。バットにたまねぎ、にんじん、肉の順に重ね、ローズマリーとローリエをのせ、白ワイン100ml・水100ml・オリーブオイル大さじ2〜3を合わせて注ぐ。','アルミ箔を2重にしてかぶせ、しっかり密閉。140°Cで約3時間、フォークがすっと入ってほろりと崩れるまで焼く。','肉を1cm幅に切って器に盛る。残った煮汁を中火で軽く煮詰め、粒マスタード・バター・こしょう・オリーブオイルを加えてひと煮立ちさせ、肉にからめる。'],
+tip:'9人分なので2倍（肉1kg）にしています。500gの塊2つをバット2枚か大きめの耐熱皿で焼けば、時間は同じ約3時間が目安。保存容器に入れて冷蔵5日もつので、前日に焼いて当日は温め＋ソース作りだけにできます。肉300gなら塩小さじ1/2、焼き時間2時間〜（あやシェフ）。'},
+{id:'rillettes',name:'豚ひき肉のハーブパテ（リエット）',src:'わいyおつまみ（yy_otsumami）',m:1,ahead:'前日に作る',col:['#d9c2a6','#c7ab8b','#1f1a22','#a0703f','#5a7d3a'],
+ing:[['豚ひき肉',400,'g',1],['バター',100,'g',3],['玉ねぎ',1,'個',0,'小1個（100g）'],['にんにく',1,'片',0],['ローリエ',2,'枚',6,'1〜2枚'],['タイム（乾燥）',1/2,'小さじ',6,'あれば。生でもOK'],['ブラックオリーブ',9,'個',2,'トッピング'],['くるみ',5,'個',5,'トッピング'],['ローズマリー（生）',null,'',6,'トッピング適量'],['塩',1,'小さじ',7,'4.8g'],['黒こしょう（粗挽き）',1/2,'小さじ',7],['白ワイン',4,'大さじ',7]],
+steps:['玉ねぎはみじん切り、にんにくはすりおろす。','全部の材料（水大さじ4も）を鍋に入れ、火にかけずにひき肉をほぐすように全体を混ぜる。','火にかけ、弱火で10〜15分、玉ねぎが透き通るまで蒸し煮にする。','底の水分が大さじ1〜2くらいになるまで水気を飛ばす。','粗熱が取れたらフードプロセッサーで混ぜる。','冷蔵庫からバターを出しておく。','ペーストが人肌くらいに冷めたら、バターを2〜3回に分けて加えてフードプロセッサーで混ぜる。少し冷やしてトッピングを飾る。'],
+tip:'分量は19×19×3.5cmの器1つ分（動画はこの半量）。鍋底の煮汁は大さじ2〜3が目安で、カラカラなら水を大さじ2〜3足す。肉のペーストは必ず人肌まで冷ましてから塊のバターと混ぜる。冷蔵庫でひと晩おくとナイフで切れる固さに、室温に戻すとパンに塗りやすい柔らかさになる。フードプロセッサーが必要。'},
+{id:'hoshigaki',name:'干し柿とクリームチーズのオードブル',src:'마이 피기 팬트리',est:true,m:1,ahead:'当日朝',col:['#d9762b','#fff6e0','#a0703f','#e89a4c'],
+ing:[['干し柿',4,'個',5],['クリームチーズ',100,'g',3],['くるみ',20,'g',5]],
+steps:['干し柿はヘタを取り、縦に切り込みを入れて開き、種を取る。','室温に戻したクリームチーズと刻んだくるみを干し柿にのせて巻き、ラップで包んで冷蔵庫で30分以上冷やす。','1cm幅の輪切りにして並べる。'],
+tip:'切り口のオレンジと白がクリスマスらしい一品。冷やすと切りやすい。'},
+{id:'kaki',name:'焼き柿のカプレーゼ',src:'ヨシ',est:true,m:1,ahead:'直前',col:['#f08a24','#fffaf0','#4f8a3c','#d9762b'],
+ing:[['柿',2,'個',0],['モッツァレラチーズ',1,'個',3,'100g'],['バジル（生）',null,'',6,'またはミント'],['オリーブオイル',1,'大さじ',7],['バルサミコ酢',2,'小さじ',7,'あれば'],['塩',null,'',7,'少々'],['黒こしょう（粗挽き）',null,'',7,'少々']],
+steps:['柿は皮をむいて8等分のくし形に切る。','フライパンに少量のオリーブオイルを熱し、柿の両面に焼き色をつける（トースターでもOK）。','ちぎったモッツァレラと交互に盛り、塩・黒こしょう・オリーブオイル・バルサミコ酢をかけ、バジルを散らす。'],
+tip:'柿は焼くと甘みが立つ。温かいうちでも冷めてもおいしい。'},
+{id:'salsa',name:'ドリトスのサルサ（トマト・アボカド・パクチー・紫玉ねぎ）',src:'kei',est:true,m:1,ahead:'直前',col:['#f2a516','#c8102e','#6b9a3a','#8b2c5e','#e0533d'],
+ing:[['トマト',2,'個',0],['アボカド',2,'個',0],['紫玉ねぎ',1/2,'個',0],['パクチー',1,'袋',0],['レモン',1/2,'個',0,'ライムでも'],['ドリトス',2,'袋',5],['塩',1/2,'小さじ',7],['オリーブオイル',1,'大さじ',7]],
+steps:['トマト・アボカドは1cm角、紫玉ねぎはみじん切りにして水にさらし水気を切る。パクチーはざく切り。','ボウルで合わせ、レモン汁・塩・オリーブオイルで和える。','食べる直前にドリトスにのせるか、ドリトスを添えてすくって食べる。'],
+tip:'アボカドが黒くならないよう、混ぜるのは直前に。'},
+{id:'gateau',name:'クリスマスカラーの野菜ガトーインビジブル',src:'かもめ',est:true,m:1,ahead:'前日OK',col:['#f6e7c8','#f08a24','#2f7d3a','#c8102e','#e8d8b0'],
+ing:[['じゃがいも',2,'個',0],['にんじん',1,'本',0],['ブロッコリー',1/2,'株',0],['赤パプリカ',1,'個',0],['卵',2,'個',3],['牛乳',120,'ml',3],['粉チーズ',20,'g',3],['バター',20,'g',3],['薄力粉',60,'g',4],['塩',1/4,'小さじ',7],['こしょう',null,'',7,'少々']],
+steps:['オーブンを180°Cに予熱。パウンド型（18cm）にクッキングシートを敷く。','じゃがいも・にんじんはスライサーで2mmの薄切り、パプリカは細切り。ブロッコリーは小房に分けてレンジで1分加熱。','ボウルに卵を溶き、牛乳・溶かしバター・粉チーズ・塩・こしょうを混ぜ、薄力粉をふるい入れて混ぜる。野菜を加えて全体にからめる。','型に野菜を層になるよう平らに重ね、残りの生地を流す。','180°Cで45〜50分。竹串を刺して生地がつかなければOK。完全に冷ましてから切る。'],
+tip:'冷めてから切ると断面がきれい。前日に焼いて冷蔵しておけるので当日は切るだけ。パウンド型とスライサーがあると楽。'},
+{id:'popover',name:'米粉のポップオーバー',src:'Facebookのリール',est:true,m:3/2,ahead:'焼きたて',col:['#e7b36a','#c98a3c','#fff1d6'],
+ing:[['米粉',60,'g',4],['卵',2,'個',3],['牛乳',120,'ml',3],['塩',null,'',7,'ひとつまみ'],['サラダ油',null,'',7,'型に塗る分']],
+steps:['マフィン型に油をしっかり塗り、型ごとオーブンに入れて220°Cに予熱する。','ボウルに卵を溶き、牛乳・塩を混ぜ、米粉を加えてダマがなくなるまで混ぜる。','熱々の型に生地を半分強ずつ流し、220°Cで20分、190°Cに下げて10分焼く。途中で扉を開けない（しぼむ）。'],
+tip:'元のレシピは6個分を想定し、9人分で1.5倍（9個）にしています。ホイップバターを添えて。マフィン型が必要。'},
+{id:'butter',name:'ホイップバター',src:'しょうこ',est:true,m:1,ahead:'当日朝',col:['#fff3c4','#f5dc8a','#e6b450'],
+ing:[['バター（無塩）',100,'g',3],['生クリーム',2,'大さじ',3],['はちみつ',1,'大さじ',7],['塩',null,'',7,'ひとつまみ']],
+steps:['バターを室温で指が入るくらいまで柔らかくする。','泡立て器（ハンドミキサー）で白っぽくふんわりするまで混ぜる。','生クリームを少しずつ加えて混ぜ、はちみつと塩を混ぜる。'],
+tip:'麹のレシピの方なので、塩の代わりに塩麹小さじ1〜2で作っても。食べる直前まで冷蔵庫へ。'},
+{id:'gratin',name:'1斤パングラタン',src:'クラシル',est:true,m:1,ahead:'直前に焼く',col:['#d8a45e','#f6ecd2','#f2c14e','#b5643c','#5a7d3a'],
+ing:[['食パン（切っていない1斤）',1,'斤',4],['ベーコン',60,'g',1],['玉ねぎ',1/2,'個',0],['マッシュルーム',4,'個',0],['バター',20,'g',3],['牛乳',300,'ml',3],['ピザ用チーズ',60,'g',3],['薄力粉',25,'g',4,'大さじ3'],['顆粒コンソメ',1,'小さじ',7],['塩',null,'',7,'少々'],['こしょう',null,'',7,'少々'],['パセリ',null,'',6,'適量']],
+steps:['食パンの上部を1.5cmほど切り取り、側面と底を1cm残して中身をくり抜く（中身は一口大にしてトーストし添える）。','フライパンにバターを溶かし、薄切りの玉ねぎ・マッシュルーム・細切りベーコンを炒める。薄力粉をふり入れて粉っぽさがなくなるまで炒める。','牛乳を少しずつ加えてとろみがつくまで混ぜ、コンソメ・塩・こしょうで味を調える。','パンの器に流し入れてチーズをのせ、200°Cのオーブン（またはトースター）で10〜15分、焼き色がつくまで焼く。パセリを散らす。'],
+tip:'ホワイトソースは前もって作っておき、食べる直前に詰めて焼くとパンがふやけません。'},
+{id:'kinoko',name:'きのことレーズンパンのソテー',src:'kei',est:true,m:1,ahead:'直前',col:['#8a6a4a','#c9a27a','#5b3a2a','#6b9a3a'],
+ing:[['しめじ',1,'パック',0],['まいたけ',1,'パック',0],['マッシュルーム',4,'個',0],['にんにく',1,'片',0],['レーズンパン',4,'枚',4],['バター',15,'g',3],['オリーブオイル',1,'大さじ',7],['白ワイン',1,'大さじ',7],['塩',null,'',7,'少々'],['黒こしょう（粗挽き）',null,'',7,'少々'],['パセリ',null,'',6,'適量']],
+steps:['レーズンパンは一口大に切る。きのこはほぐす（マッシュルームは薄切り）。にんにくはみじん切り。','フライパンにオリーブオイルとにんにくを入れて弱火で香りを出し、きのこを中火で焼き付けるように炒める。','白ワインをふってバターを加え、レーズンパンを入れて軽く焼き色がつくまで炒め、塩・黒こしょう・パセリで仕上げる。'],
+tip:'レーズンの甘みときのこの塩気がワインに合う。'},
+{id:'sunagimo',name:'砂肝のコンフィ',src:'kei',est:true,m:1,ahead:'前日OK',col:['#9c4a3c','#c56a52','#f1e2b8','#5a7d3a'],
+ing:[['砂肝',400,'g',1],['にんにく',2,'片',0],['ローリエ',1,'枚',6],['鷹の爪',1,'本',6],['塩',4,'g',7,'砂肝の重さの1%'],['オリーブオイル（コンフィ用）',200,'ml',7,'浸る量']],
+steps:['砂肝は半分に切り、気になれば白い筋（銀皮）を削ぐ。塩をまぶして冷蔵庫で1時間〜ひと晩おく。','水気をふき、小さめの鍋（またはスキレット）に入れて、つぶしたにんにく・ローリエ・鷹の爪をのせ、オリーブオイルをひたひたに注ぐ。','ごく弱火（小さな泡がふつふつ出る程度）で1時間半ほど煮る。オーブンなら120°Cで1時間半。'],
+tip:'オイルに漬けたまま冷蔵で数日もつので前日に作れます。食べる前にフライパンで表面をカリッと焼くとさらにおいしい。残ったオイルはきのこソテーに使えます。'},
+{id:'salsiccia',name:'サルシッチャ（手作りソーセージ）',src:'kei',est:true,m:1,ahead:'前日に成形',col:['#b4573f','#d97a56','#5a7d3a','#e8d8b0'],
+ing:[['豚ひき肉',400,'g',1],['にんにく',1,'片',0],['フェンネルシード',1,'小さじ',6,'なければタイムやローズマリー'],['塩',4,'g',7,'肉の重さの1%'],['黒こしょう（粗挽き）',1/2,'小さじ',7],['白ワイン',1,'大さじ',7],['オリーブオイル',1,'大さじ',7]],
+steps:['ボウルにひき肉・塩を入れ、粘りが出るまでよく練る。すりおろしたにんにく・フェンネルシード・黒こしょう・白ワインを加えて混ぜる。','8等分してラップで包み、棒状に形を整えて冷蔵庫で30分以上休ませる。','フライパンにオリーブオイルを熱し、転がしながら全面に焼き色をつけ、蓋をして弱火で7〜8分焼いて中まで火を通す。'],
+tip:'前日に成形して冷蔵しておけば、当日は焼くだけ。粒マスタードを添えて。'}
+];
+// 段取り [日, 小見出し, 料理id(null=共通), 内容]
+const T=[
+['12/9（水）〜11（金）','買い出し①',null,'日持ちするもの：チーズ・乳製品、缶詰、乾物・ナッツ、粉、調味料・ワイン、ドリトス'],
+['12/11（金）夜','下ごしらえ','pork','豚肩ロースに塩・にんにく・ハーブで下味をつけ、ひと晩おく'],
+['12/11（金）夜','下ごしらえ','sunagimo','砂肝に塩をまぶして冷蔵'],
+['12/12（土）','買い出し②',null,'肉、野菜・果物、ハーブ、パン類（生ものは前日に）'],
+['12/12（土）','前日に作る','pork','オーブン140°Cで約3時間焼き、冷まして冷蔵'],
+['12/12（土）','前日に作る','rillettes','リエットを作り、器に詰めて冷蔵でひと晩'],
+['12/12（土）','前日に作る','sunagimo','砂肝コンフィを煮て、オイルごと冷蔵'],
+['12/12（土）','前日に作る','gateau','ガトーインビジブルを焼き、冷めたら冷蔵'],
+['12/12（土）','前日に作る','salsiccia','サルシッチャを成形して冷蔵'],
+['12/12（土）','前日に作る','gratin','ホワイトソースを作って冷蔵'],
+['12/13（日）午前','当日の朝','platter','前菜盛り合わせのラペ・ディップ類を作って冷蔵'],
+['12/13（日）午前','当日の朝','hoshigaki','干し柿クリチを巻いて冷蔵'],
+['12/13（日）午前','当日の朝','butter','ホイップバターを作って冷蔵'],
+['12/13（日）午前','当日の朝','gateau','ガトーインビジブルを切り分ける'],
+['開始の直前','焼きたて・仕上げ','popover','ポップオーバーを焼く（30分）'],
+['開始の直前','焼きたて・仕上げ','gratin','パンに詰めて焼く'],
+['開始の直前','焼きたて・仕上げ','pork','豚肉を温め、煮汁でソースを作る'],
+['開始の直前','焼きたて・仕上げ','salsiccia','サルシッチャを焼く'],
+['開始の直前','焼きたて・仕上げ','sunagimo','砂肝を温める（表面を焼く）'],
+['開始の直前','焼きたて・仕上げ','kinoko','きのことレーズンパンを炒める'],
+['開始の直前','焼きたて・仕上げ','kaki','柿を焼いてカプレーゼに'],
+['開始の直前','焼きたて・仕上げ','salsa','サルサを和えてドリトスに'],
+['開始の直前','焼きたて・仕上げ','platter','大皿に盛り付け、バゲットを焼く']
+];
+const K='xmas2026-v1';
+let S={on:{},m:{},got:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+D.forEach(d=>{if(S.on[d.id]===undefined)S.on[d.id]=true;if(S.m[d.id]===undefined)S.m[d.id]=d.m});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const FR=[[0,''],[1/4,'1/4'],[1/3,'1/3'],[1/2,'1/2'],[2/3,'2/3'],[3/4,'3/4'],[1,'']];
+function num(q,u){
+  if(['g','ml'].includes(u))return String(Math.round(q));
+  let w=Math.floor(q+1e-9),f=q-w,best=null;
+  for(const [v,s] of FR)if(Math.abs(f-v)<.05){best=[v,s];break}
+  if(!best)return String(Math.round(q*10)/10);
+  if(best[0]===1){w++;best=[0,'']}
+  if(!best[1])return String(w);
+  return w?w+'と'+best[1]:best[1];
+}
+function qty(q,u){
+  if(q==null)return '';
+  const n=num(q,u);
+  return /^(大さじ|小さじ)/.test(u)?u+n:n+u;
+}
+function plate(d,size){
+  let s=d.id.split('').reduce((a,c)=>a*31+c.charCodeAt(0),7)%2147483647||1;
+  const r=()=>(s=s*16807%2147483647)/2147483647;
+  let g='';
+  for(let i=0;i<13;i++){const a=r()*6.283,rad=8+r()*19,x=50+Math.cos(a)*rad,y=50+Math.sin(a)*rad,rr=5+r()*7,c=d.col[i%d.col.length];
+    g+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+1.6).toFixed(1)}" rx="${rr.toFixed(1)}" ry="${(rr*.82).toFixed(1)}" fill="#000" opacity=".12"/><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rr.toFixed(1)}" ry="${(rr*.82).toFixed(1)}" fill="${c}"/><ellipse cx="${(x-rr*.3).toFixed(1)}" cy="${(y-rr*.3).toFixed(1)}" rx="${(rr*.35).toFixed(1)}" ry="${(rr*.22).toFixed(1)}" fill="#fff" opacity=".35"/>`}
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><circle cx="51" cy="53" r="46" fill="#000" opacity=".18"/><circle cx="50" cy="50" r="46" fill="#fbfbf7"/><circle cx="50" cy="50" r="37" fill="#eef0ea"/><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="1.2"/>${g}</svg>`;
+}
+function table(){
+  const on=D.filter(d=>S.on[d.id]);
+  const W=1200,cols=Math.min(Math.max(on.length,1),$('tbl').clientWidth<600?4:7),rows=Math.ceil(on.length/cols)||1,cell=W/cols,H=Math.max(rows*Math.min(cell,170)+40,200);
+  let g='';
+  for(let x=0;x<W;x+=40)g+=`<rect x="${x}" y="0" width="20" height="${H}" fill="#fff" opacity=".03"/>`;
+  for(let y=0;y<H;y+=40)g+=`<rect x="0" y="${y}" width="${W}" height="20" fill="#fff" opacity=".03"/>`;
+  const ps=Math.min(cell,170)*.86;
+  on.forEach((d,i)=>{const c=i%cols,rw=Math.floor(i/cols),n=Math.min(cols,on.length-rw*cols),off=(W-n*cell)/2;
+    g+=`<g transform="translate(${off+c*cell+(cell-ps)/2},${20+rw*Math.min(cell,170)+(Math.min(cell,170)-ps)/2})">${plate(d,ps).replace('<svg','<svg x="0" y="0"')}</g>`});
+  if(!on.length)g+=`<text x="600" y="110" text-anchor="middle" fill="#d7e8de" font-size="28">料理を選ぶとここに並びます</text>`;
+  $('tbl').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+}
+function dishes(){
+  $('dishes').innerHTML=D.map(d=>`<div class="dish${S.on[d.id]?' on':''}">${plate(d,72)}<label><input type="checkbox" data-d="${d.id}"${S.on[d.id]?' checked':''}>${d.name}</label>
+  <div class="row"><select data-m="${d.id}" aria-label="${d.name}の倍率">${[.5,1,1.5,2,3].map(v=>`<option value="${v}"${S.m[d.id]==v?' selected':''}>×${num(v,'')}</option>`).join('')}</select><span class="tag ok">${d.ahead}</span>${d.est?'<span class="tag">作り方は推定</span>':''}</div></div>`).join('');
+}
+function agg(){
+  const M=new Map();
+  D.filter(d=>S.on[d.id]).forEach(d=>d.ing.forEach(([n,q,u,sec])=>{
+    const k=n;if(!M.has(k))M.set(k,{n,sec,u:{},who:new Set()});
+    const it=M.get(k);it.who.add(d.name.replace(/（.*$/,''));
+    if(q!=null)it.u[u]=(it.u[u]||0)+q*S.m[d.id];
+  }));
+  return [...M.values()];
+}
+function list(){
+  const A=agg();let html='',txt='クリスマスパーティ 買い物リスト\n',cnt=0,left=0;
+  SEC.forEach((s,i)=>{const its=A.filter(a=>a.sec===i);if(!its.length)return;
+    txt+='\n【'+s+'】\n';
+    html+=`<div class="sec"><h3>${s}</h3>`+its.map(a=>{const q=Object.entries(a.u).map(([u,v])=>qty(v,u)).join(' + ')||'少々';const done=!!S.got[a.n];cnt++;if(!done)left++;
+      txt+=`${done?'☑':'□'} ${a.n}　${q}\n`;
+      return `<label class="it${done?' done':''}"><input type="checkbox" data-g="${a.n}"${done?' checked':''}><span class="nm">${a.n}<small>${[...a.who].join('・')}</small></span><span class="q">${q}</span></label>`}).join('')+'</div>';
+  });
+  $('list').innerHTML=html||'<p>料理が選ばれていません。</p>';
+  $('cntI').textContent=cnt;$('left').textContent=`残り ${left} / ${cnt} 点`;
+  return txt;
+}
+function plan(){
+  const rows=T.filter(t=>!t[2]||S.on[t[2]]),G=[];
+  rows.forEach(t=>{let g=G.find(x=>x.d===t[0]&&x.h===t[1]);if(!g)G.push(g={d:t[0],h:t[1],a:[]});g.a.push(t[3])});
+  $('tl').innerHTML=G.map(g=>`<li><div class="d">${g.d}<small>${g.h}</small></div><ul>${g.a.map(a=>`<li>${a}</li>`).join('')}</ul></li>`).join('');
+}
+function recs(){
+  $('recs').innerHTML=D.map(d=>{const m=S.m[d.id];return `<article class="rec${S.on[d.id]?'':' off'}" id="r-${d.id}"><header>${plate(d,96)}<div><h3>${d.name}</h3><div class="src">${d.src}　·　${m==1?'元レシピの分量':'元レシピの×'+num(m,'')+'で表示'}</div>${d.est?'<div class="warn">元レシピ未入手のため、作り方は一般的なもの</div>':''}</div></header>
+  <div class="cols"><div><table><tbody>${d.ing.map(([n,q,u,s,note])=>`<tr><td>${n}${note?`<br><span class="note">${note}${m!=1?'（元の量）':''}</span>`:''}</td><td>${q==null?'少々':qty(q*m,u)}</td></tr>`).join('')}</tbody></table></div>
+  <div><ol>${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${d.tip?`<div class="tip">${d.tip}</div>`:''}</div></div></article>`}).join('');
+}
+let TXT='';
+function all(){$('cntD').textContent=D.filter(d=>S.on[d.id]).length;table();dishes();TXT=list();plan();recs();save()}
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.d){S.on[t.dataset.d]=t.checked;all()}
+  else if(t.dataset.m){S.m[t.dataset.m]=parseFloat(t.value);all()}
+  else if(t.dataset.g){S.got[t.dataset.g]=t.checked;t.closest('.it').classList.toggle('done',t.checked);TXT=list();save()}
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(TXT);$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='リストをコピー',1800)});
+$('reset').addEventListener('click',()=>{S.got={};TXT=list();save()});
+all();
+}
+</script>
+</body>
+</html>
