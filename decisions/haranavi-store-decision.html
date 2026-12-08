@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ハラナビ ストア配布の判断</title>
+<meta name="claude:search" content="アプリをApp Store・Google Playに出す準備をどう進めるかを決める判断シート。Web版から始めるかストア版を待つか、会社番号の申し込み、アカウントの名義、有料登録の時期を選ぶ。カード型の選択肢と答えのコピーボタンがある1枚のページ。">
+<style>
+/* VOICE: 落ち着いた業務メモ。結論が先、選ぶだけで済む
+   IDEA: 稟議書の1枚（論点・案・推奨・回答欄）
+   PICTURE: 「今→推奨の順番」を時間の帯で描く図
+   COLOUR and TYPE: 白地・墨・朱 #ff4a1c を推奨の印だけに／Instrument Sans + Noto Sans JP
+   LAYOUT: 1列。図→論点カード→回答バー→くわしく */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#16130f,#efe9e4);--mut:light-dark(#5f5a55,#a8a09a);--line:light-dark(#dedad5,#332c28);--soft:light-dark(#f4f2ef,#1d1714);--ac:light-dark(#d8380f,#ff6a42);--ok:light-dark(#1f7a4d,#7cd3a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px);display:flex;flex-direction:column;gap:22px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:19px;margin:0;line-height:1.4}
+.meta{color:var(--mut);font-size:13px;margin-top:6px}
+.lead{font-size:17px;margin:10px 0 0;max-width:68ch}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
+.fig{background:var(--soft);border-radius:12px;padding:16px}
+.fig svg{width:100%;height:auto;display:block}
+.qb{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft);margin-right:8px}
+.bg{margin:10px 0 0;font-size:15px;color:var(--ink)}
+.why{font-size:13.5px;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:14px}
+.opt{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--soft)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.opt[aria-checked=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.dot{flex:none;width:15px;height:15px;border-radius:50%;border:2px solid var(--line)}
+.opt[aria-checked=true] .dot{border-color:var(--ac);background:var(--ac);box-shadow:inset 0 0 0 3px var(--bg)}
+.rec{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:4px;padding:0 6px;flex:none}
+.desc{font-size:13.5px;color:var(--mut);line-height:1.55}
+.note{width:100%;margin-top:10px;border:1px dashed var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:16px;padding:8px 10px}
+textarea.note{min-height:52px;resize:vertical}
+.go{font-weight:700;margin:12px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+#st{font-size:13px;color:var(--mut)}
+#ans{width:100%;margin-top:10px;font:13px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:inherit;padding:8px 10px}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12.5px}
+.tag{font-size:11.5px;font-weight:700;border-radius:4px;padding:0 5px;white-space:nowrap}
+.f{color:var(--ok);border:1px solid var(--ok)}.u{color:var(--mut);border:1px solid var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ストア版は「並行して準備」、販売はWeb版で先に始める</h1>
+    <div class="meta">2026-12-08 ・ ゴール「ハラナビの法人・自治体・職能団体向け提供モデルを検証する」 ・ ふみこさんからの相談への返事</div>
+    <p class="lead">ふみこさんの案（Web版で先に始め、番号は並行して取る）は、今の計画とずれていません。番号の申し込みは無料で、あとで必ず要るので、今進めてよいと考えます。決めてほしいのは下の4つです。</p>
+  </header>
+
+  <div class="fig" aria-label="推奨の順番の図">
+    <svg viewBox="0 0 900 190" role="img" aria-label="Web版で試験導入を始め、並行して番号とストア登録を進め、結果を見てストア版を出す流れ">
+      <text x="10" y="22" font-size="14" fill="var(--mut)">今（12月）</text>
+      <text x="420" y="22" font-size="14" fill="var(--mut)">試験導入 3か月（無償）</text>
+      <text x="790" y="22" font-size="14" fill="var(--mut)">2027年3月末</text>
+      <rect x="10" y="36" width="880" height="42" rx="8" fill="none" stroke="var(--ac)" stroke-width="2"/>
+      <text x="26" y="63" font-size="15" font-weight="700" fill="var(--ac)">Web版：外の事業所で使える状態にする → 研修の場でホーム画面に追加を手伝う → 試験導入</text>
+      <rect x="10" y="98" width="300" height="38" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="24" y="122" font-size="14" fill="var(--ink)">番号の申し込み（無料・約1週間）</text>
+      <rect x="330" y="98" width="560" height="38" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-dasharray="5 4"/>
+      <text x="344" y="122" font-size="14" fill="var(--ink)">ストア版の作業に入る時に、有料の開発者登録 → 審査 → 公開</text>
+      <text x="10" y="170" font-size="13" fill="var(--mut)">実線＝今やる　点線＝試験導入の反応を見て判断</text>
+    </svg>
+  </div>
+
+  <main id="qs" style="display:flex;flex-direction:column;gap:18px"></main>
+
+  <section class="box">
+    <label for="extra" style="font-weight:700">追加の指示（任意）</label>
+    <textarea id="extra" class="note" placeholder="選択肢と別に、伝えたいこと・変えたいことがあれば"></textarea>
+    <p class="go">推奨のままなら「go」とだけ返してください。</p>
+    <div class="bar"><button class="btn" id="copy" type="button">答えをコピー</button><span id="st">すべて推奨のまま</span></div>
+    <textarea id="ans" rows="2" readonly aria-label="答え"></textarea>
+  </section>
+
+  <details class="box">
+    <summary>くわしく（調べた事実と、一般的な決まり）</summary>
+    <table class="stack">
+      <thead><tr><th>項目</th><th>分かったこと</th><th>確度</th></tr></thead>
+      <tbody>
+        <tr><td>開発の状態</td><td>11/20の判断で「まだ外の事業所で使える状態ではない」。ストアかWebか以前に、これが販売開始の条件</td><td><span class="tag f">ゴール本文</span></td></tr>
+        <tr><td>最初の売り方</td><td>研修顧客の法人に「研修は通常料金＋アプリ3か月無償」。当面はアプリ単体で有料配布する場面がない</td><td><span class="tag f">ゴール本文</span></td></tr>
+        <tr><td>D-U-N-S番号</td><td>無料。日本では東京商工リサーチが発行。確認の電話が来ることがある。最大で数営業日〜2週間程度</td><td><span class="tag u">一般知識・要確認</span></td></tr>
+        <tr><td>Apple 開発者登録</td><td>法人は番号が必須。年会費（日本では1万3千円前後）。会社を代表して契約できる人が登録する</td><td><span class="tag u">一般知識・要確認</span></td></tr>
+        <tr><td>Google Play 登録</td><td>組織アカウントは番号が必須。登録料は1回きり（25ドル）</td><td><span class="tag u">一般知識・要確認</span></td></tr>
+        <tr><td>手数料</td><td>法人に請求書で売る業務アプリは、ストアのアプリ内課金（手数料15〜30%）を使わなくてよい扱い。個人に直接売る時は対象になり得る</td><td><span class="tag u">一般知識・要確認</span></td></tr>
+        <tr><td>審査で気をつける点</td><td>①Web版をそのまま包んだだけのアプリは落ちやすい ②アカウントを作れるアプリは、アプリ内から本人がアカウント削除を申し出られる機能が必須。ハラナビの「自動削除なし」方針との合わせ方をSEと確認が要る</td><td><span class="tag u">一般知識・要確認</span></td></tr>
+        <tr><td>Web版の通知</td><td>iPhoneでも「ホーム画面に追加」したWebアプリは通知を受けられる（iOS 16.4以降）。管理者への自動通知はWeb版でも作れる見込み</td><td><span class="tag u">一般知識・要確認</span></td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
+<script>
+{
+const Q=[
+ {id:"q1",t:"どの順番で出すか",bg:"「iPhoneでボタン1つ」が試験導入の時点で絶対に要るかどうかで決まります。最初の相手は研修顧客の法人なので、研修の場でホーム画面への追加を一緒にやれます。",why:"推奨の理由：アプリ自体がまだ外で使える状態でなく、ストア審査を待つと試験導入（3月末までに2社）が遅れるため。",o:[
+  {v:"a",l:"A: Web版で先に始め、ストア版は並行準備",s:"試験導入を待たせない。導入時に一度だけホーム画面追加を手伝う手間が残る。あとからストア版を足せる",rec:1},
+  {v:"b",l:"B: ストア版が出るまで待つ",s:"利用者は迷わない。審査・作り直しの分、試験導入の開始が数週間〜数か月遅れる"},
+  {v:"c",l:"C: ストアは当面やらない（Web版だけ）",s:"手間と年会費がかからない。「ストアにないアプリ」への不安が出たら後から始める"}]},
+ {id:"q2",t:"D-U-N-S番号の申し込みを進めてよいか",bg:"無料で、取っても何かが始まるわけではありません。どちらのストアに出す時も必ず要り、取得に時間がかかるので先に取っておく意味があります。",why:"推奨の理由：費用ゼロ・取り消しの必要もなく、ストアを選んだ時の待ち時間を消せるため。",o:[
+  {v:"a",l:"A: 進めてよい",s:"会社の正式名称・登記上の本社住所・連絡先で申し込む。電話確認が来たら対応する",rec:1},
+  {v:"b",l:"B: 今は待つ",s:"ストア版を出すと決めた時に申し込む。その時に1〜2週間待つ"}]},
+ {id:"q3",t:"ストアのアカウントは誰の名義・持ち主にするか",bg:"一度作ると、持ち主の変更は手間がかかります。担当者が替わってもアプリを出し続けられるようにしておく必要があります。",why:"推奨の理由：アカウントが個人に紐づくと、その人が関われなくなった時にアプリの更新が止まるため。",o:[
+  {v:"a",l:"A: 会社名義・会社のメールで作り、代表者が持ち主。ふみこさんは管理者として作業",s:"手続きの実務はふみこさんに任せられる。重要な契約の同意だけ代表者が行う",rec:1},
+  {v:"b",l:"B: 代表者の委任を受けて、ふみこさんが持ち主",s:"手続きは早い。担当が替わる時に持ち主の移し替えが要る"}]},
+ {id:"q4",t:"有料の開発者登録はいつするか",bg:"Appleは年会費、Googleは1回の登録料がかかります。金額は小さいですが、Appleは登録した日から1年ごとに更新です。",why:"推奨の理由：Q1でAを選ぶなら、ストア版の作業に入るまで年会費が無駄に進むため。",o:[
+  {v:"a",l:"A: ストア版の作業に入る時（Web版が外で動いてから）",s:"番号だけ先に持っておき、登録はその時に",rec:1},
+  {v:"b",l:"B: 番号が出たらすぐ",s:"テスト配布（社内の試用）を早く始められる。年会費は先に発生"}]}
+];
+const st={},note={};
+Q.forEach(q=>{st[q.id]=(q.o.find(o=>o.rec)||q.o[0]).v;note[q.id]="";});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+function txt(){
+  const a=Q.map(q=>q.id.toUpperCase()+" "+(st[q.id]==="other"?"その他":st[q.id].toUpperCase())+(note[q.id].trim()?"（"+note[q.id].trim()+"）":"")).join(" / ");
+  const x=$("extra").value.trim();return a+(x?" / 追加の指示："+x:"");
+}
+function upd(){
+  const allRec=Q.every(q=>st[q.id]===(q.o.find(o=>o.rec)||q.o[0]).v&&!note[q.id].trim())&&!$("extra").value.trim();
+  $("st").textContent=allRec?"すべて推奨のまま（go で確定）":"選択を変更済み";$("ans").value=txt();
+}
+function render(){
+  $("qs").innerHTML=Q.map(q=>`<section class="box" role="radiogroup" aria-label="${esc(q.t)}">
+   <h2><span class="qb">${q.id.toUpperCase()}</span>${esc(q.t)}</h2>
+   <p class="bg">${esc(q.bg)}</p><div class="why">${esc(q.why)}</div>
+   <div class="grid">${q.o.concat([{v:"other",l:"その他（下の欄に一言）",s:"選択肢にない答え"}]).map(o=>`<button type="button" class="opt" role="radio" data-q="${q.id}" data-v="${o.v}" aria-checked="${st[q.id]===o.v}"><span class="top"><span class="dot"></span>${esc(o.l)}${o.rec?'<span class="rec">推奨</span>':''}</span><span class="desc">${esc(o.s)}</span></button>`).join("")}</div>
+   <input class="note" id="${q.id}-n" type="text" placeholder="聞きたいこと・補足があれば一言（任意）" value="${esc(note[q.id])}">
+  </section>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{st[b.dataset.q]=b.dataset.v;render();}));
+  Q.forEach(q=>$(q.id+"-n").addEventListener("input",e=>{note[q.id]=e.target.value;if(e.target.value.trim()&&st[q.id]!=="other"){}upd();}));
+  upd();
+}
+$("extra").addEventListener("input",upd);
+$("copy").addEventListener("click",()=>{
+  const t=txt(),b=$("ans");b.value=t;
+  const done=()=>{$("st").textContent="コピーしました。会話に貼ってください";};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>{b.focus();b.select();$("st").textContent="下の欄を選択済みです。コピーしてください";});}
+  else{b.focus();b.select();$("st").textContent="下の欄を選択済みです。コピーしてください";}
+});
+render();
+}
+</script>
+</body>
+</html>
